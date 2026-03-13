@@ -31,6 +31,8 @@ import { Badge } from "../../components/ui/Badge";
 import { motion } from "framer-motion";
 import { cn } from "../../utils/utils";
 
+import { useNavigate } from "react-router-dom";
+
 const crewPerformanceData = [
   { name: "Crew Alpha", efficiency: 94, jobs: 12 },
   { name: "Crew Bravo", efficiency: 88, jobs: 10 },
@@ -39,7 +41,9 @@ const crewPerformanceData = [
 ];
 
 const StaffDashboard = () => {
+  const navigate = useNavigate();
   return (
+
     <motion.div 
       initial={{ opacity: 0, x: -20 }}
       animate={{ opacity: 1, x: 0 }}
@@ -56,9 +60,13 @@ const StaffDashboard = () => {
             <MapPin size={18} className="mr-2" />
             Live Map
           </Button>
-          <Button className="rounded-xl shadow-lg shadow-emerald-600/20 bg-emerald-600 hover:bg-emerald-700">
+          <Button 
+            className="rounded-xl shadow-lg shadow-emerald-600/20 bg-emerald-600 hover:bg-emerald-700"
+            onClick={() => navigate("/projects/new")}
+          >
             New Project
           </Button>
+
         </div>
       </div>
 
@@ -112,8 +120,8 @@ const StaffDashboard = () => {
       </div>
 
       {/* Operations Grid: Status & Map */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-        <Card className="lg:col-span-1 border-none shadow-premium bg-white/40 backdrop-blur-xl">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <Card className="border-none shadow-premium bg-white/40 backdrop-blur-xl">
            <CardHeader>
              <CardTitle className="text-lg">Job Status Tracker</CardTitle>
              <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1">Real-time status mix</p>
@@ -141,7 +149,8 @@ const StaffDashboard = () => {
            </CardContent>
         </Card>
 
-        <Card className="lg:col-span-3 border-none shadow-premium overflow-hidden bg-slate-900 group">
+        <Card className="border-none shadow-premium overflow-hidden bg-slate-900 group">
+
            <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=1000')] bg-cover bg-center opacity-40 group-hover:scale-105 transition-transform duration-1000" />
            <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent" />
            <CardHeader className="relative z-10">
@@ -258,7 +267,8 @@ const StaffDashboard = () => {
         </CardHeader>
         <CardContent className="p-0">
           <div className="overflow-x-auto">
-            <table className="w-full text-left">
+            <table className="w-full text-left min-w-[700px]">
+
               <thead className="bg-slate-50/50">
                 <tr>
                   <th className="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Customer & Address</th>

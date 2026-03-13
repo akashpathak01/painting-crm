@@ -121,9 +121,9 @@ const SalesDashboard = () => {
         />
       </div>
 
-      {/* Follow-Up & Performance Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-        <Card className="lg:col-span-1 border-none shadow-premium bg-white/40 backdrop-blur-xl">
+      {/* Charts Section */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <Card className="md:col-span-2 border-none shadow-premium bg-white/40 backdrop-blur-xl">
            <CardHeader>
              <CardTitle className="text-lg">Follow-Up Tasks</CardTitle>
              <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1">Due today</p>

@@ -34,18 +34,24 @@ const Navbar = ({ onMenuClick }) => {
         >
           <Menu size={24} />
         </button>
+         {/* Search Section - Hidden on mobile, but better to make it full width if shown */}
+      <div className="hidden md:flex flex-1 max-w-xl mx-8">
         <div className="relative group w-full">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors duration-300" size={18} />
-          <input 
-            type="text" 
+          <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+            <Search className="h-4 w-4 text-slate-400 group-focus-within:text-primary transition-colors" />
+          </div>
+          <input
+            type="text"
+            className="block w-full h-11 pl-11 pr-4 bg-slate-100/50 border-none rounded-xl text-sm font-semibold placeholder:text-slate-400 focus:ring-2 focus:ring-primary/20 bg-white shadow-sm transition-all"
             placeholder="Quick search (⌘K)"
-            className="w-full h-11 pl-12 pr-4 rounded-2xl border border-slate-200 bg-slate-50/30 focus:outline-none focus:ring-4 focus:ring-primary/10 focus:border-primary focus:bg-white transition-all text-sm font-semibold placeholder:text-slate-400"
           />
-          <div className="absolute right-4 top-1/2 -translate-y-1/2 hidden sm:flex items-center gap-1.5 px-2 py-1 rounded-md bg-slate-100 text-[10px] font-black text-slate-400 uppercase tracking-tighter border border-slate-200">
-            <span>⌘</span>
-            <span>K</span>
+          <div className="absolute inset-y-0 right-0 pr-3 flex items-center">
+            <kbd className="hidden sm:inline-flex items-center px-2 py-0.5 rounded border border-slate-200 bg-white text-[10px] font-black text-slate-400 font-mono tracking-tighter">
+              ⌘ K
+            </kbd>
           </div>
         </div>
+      </div>
       </div>
       
       <div className="flex items-center gap-4">

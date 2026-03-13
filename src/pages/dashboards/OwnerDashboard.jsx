@@ -210,8 +210,8 @@ const OwnerDashboard = () => {
       </div>
 
       {/* Charts Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <Card className="lg:col-span-2 overflow-hidden border-none shadow-premium bg-white/40 backdrop-blur-xl">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <Card className="md:col-span-2 overflow-hidden border-none shadow-premium bg-white/40 backdrop-blur-xl">
           <CardHeader className="flex flex-row items-center justify-between">
             <div>
               <CardTitle>Sales Pipeline Value</CardTitle>

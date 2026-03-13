@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+
 import { 
   Card, 
   CardHeader, 
@@ -22,8 +23,8 @@ import {
   ArrowRight
 } from "lucide-react";
 import { cn } from "../utils/utils";
-import ProjectForm from "../components/projects/ProjectForm";
-import ProjectDetail from "../components/projects/ProjectDetail";
+import { useNavigate } from "react-router-dom";
+
 
 const projectsData = [
   { 
@@ -84,17 +85,41 @@ const projectsData = [
 ];
 
 const Projects = () => {
+  const navigate = useNavigate();
   const [view, setView] = useState("list"); // 'list' | 'form' | 'detail'
   const [selectedProject, setSelectedProject] = useState(null);
   const [activeTab, setActiveTab] = useState("In Progress");
   const [searchTerm, setSearchTerm] = useState("");
+  const [allProjects, setAllProjects] = useState([]);
 
-  const filteredProjects = projectsData.filter(p => {
+  useEffect(() => {
+    const fetchProjects = () => {
+      const stored = localStorage.getItem("projects");
+      const localProjects = JSON.parse(stored || "[]").map(p => ({
+        id: p.id,
+        name: p.projectName,
+        client: p.clientName,
+        status: p.stage || "Planning",
+        progress: p.progress || 0,
+        deadline: p.deadline || p.endDate || "TBD",
+        address: p.address,
+        crew: p.crew,
+        pm: p.manager
+      }));
+      setAllProjects([...projectsData, ...localProjects]);
+    };
+    
+    fetchProjects();
+  }, []);
+
+
+  const filteredProjects = allProjects.filter(p => {
     const matchesTab = activeTab === "Total" || p.status === activeTab;
     const matchesSearch = p.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
                          p.client.toLowerCase().includes(searchTerm.toLowerCase());
     return matchesTab && matchesSearch;
   });
+
 
   const getStatusColor = (status) => {
     switch (status) {
@@ -107,21 +132,17 @@ const Projects = () => {
   };
 
   const handleApplyNow = () => {
-    setView("form");
+    navigate("/projects/new");
   };
+
 
   const handleViewDetails = (project) => {
-    setSelectedProject(project);
-    setView("detail");
+    navigate(`/projects/${project.id}`);
   };
 
-  if (view === "form") {
-    return <ProjectForm onBack={() => setView("list")} />;
-  }
+  // The internal 'view' state is no longer used for detail or form as they are standalone routes now.
 
-  if (view === "detail") {
-    return <ProjectDetail project={selectedProject} onBack={() => setView("list")} />;
-  }
+
 
   return (
     <div className="space-y-8 pb-10">
@@ -144,7 +165,7 @@ const Projects = () => {
       <div className="flex flex-col xl:flex-row items-center justify-between gap-4">
         <div className="flex gap-2 bg-slate-100/50 p-1.5 rounded-2xl w-full xl:w-auto overflow-x-auto no-scrollbar">
           {["Total", "Planning", "In Progress", "On Hold", "Completed"].map(tab => {
-            const count = tab === "Total" ? projectsData.length : projectsData.filter(p => p.status === tab).length;
+            const count = tab === "Total" ? allProjects.length : allProjects.filter(p => p.status === tab).length;
             return (
               <button
                 key={tab}
@@ -162,6 +183,7 @@ const Projects = () => {
               </button>
             );
           })}
+
         </div>
         <div className="relative w-full xl:w-80">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />

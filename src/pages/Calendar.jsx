@@ -15,7 +15,9 @@ import {
   Calendar as CalendarIcon,
   Video,
   Paintbrush,
-  Phone
+  Phone,
+  Menu,
+  X
 } from "lucide-react";
 import { cn } from "../utils/utils";
 
@@ -38,6 +40,24 @@ const CalendarPage = () => {
   const calendarRef = useRef(null);
   const [showEventForm, setShowEventForm] = React.useState(false);
   const [currentMonth, setCurrentMonth] = React.useState("March 2026");
+  const [isSidebarOpen, setIsSidebarOpen] = React.useState(false);
+  const [events, setEvents] = React.useState([]);
+
+  React.useEffect(() => {
+    const loadEvents = () => {
+      const savedEvents = JSON.parse(localStorage.getItem("calendarEvents") || "[]");
+      // Create unique events from static and saved data
+      const allEvents = [...eventsData];
+      savedEvents.forEach(saved => {
+        if (!allEvents.find(e => e.id === saved.id)) {
+          allEvents.push(saved);
+        }
+      });
+      setEvents(allEvents);
+    };
+
+    loadEvents();
+  }, [showEventForm]);
 
   const handlePrev = () => {
     const api = calendarRef.current.getApi();
@@ -63,8 +83,8 @@ const CalendarPage = () => {
 
   const renderEventContent = (eventInfo) => {
     return (
-      <div className="flex items-center gap-1.5 px-2 py-0.5 overflow-hidden">
-        <div className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: eventInfo.event.backgroundColor }} />
+      <div className="flex items-center gap-1.5 px-2 py-0.5 overflow-hidden text-white rounded-md h-full w-full" style={{ backgroundColor: eventInfo.event.backgroundColor }}>
+        <div className="w-1.5 h-1.5 rounded-full shrink-0 bg-white" />
         <span className="truncate font-bold text-[10px] uppercase tracking-tight">{eventInfo.event.title}</span>
       </div>
     );
@@ -74,49 +94,56 @@ const CalendarPage = () => {
     <div className="space-y-8 pb-10">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-4xl font-black text-slate-900 tracking-tight">System Calendar</h1>
+          <h1 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">System Calendar</h1>
           <p className="text-slate-500 font-semibold mt-1">Global schedule overview across all departments.</p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <Button 
             variant="secondary" 
-            className="h-11 rounded-xl font-bold bg-white border-slate-200"
+            className="h-11 rounded-xl font-bold bg-white border-slate-200 w-full sm:w-auto"
             onClick={handleToday}
           >
             Today
           </Button>
-          <div className="flex items-center bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm h-11">
+          <div className="flex items-center bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm h-11 w-full sm:w-auto">
              <button 
                onClick={handlePrev}
-               className="p-2.5 hover:bg-slate-50 text-slate-400 hover:text-slate-900 transition-colors"
+               className="p-2.5 hover:bg-slate-50 text-slate-400 hover:text-slate-900 transition-colors flex-1 sm:flex-none"
              >
                <ChevronLeft size={20} />
              </button>
-             <div className="px-4 font-black text-xs uppercase tracking-widest text-slate-700 border-x border-slate-100">{currentMonth}</div>
+             <div className="px-4 font-black text-[10px] uppercase tracking-widest text-slate-700 border-x border-slate-100 flex-1 text-center truncate">{currentMonth}</div>
              <button 
                onClick={handleNext}
-               className="p-2.5 hover:bg-slate-50 text-slate-400 hover:text-slate-900 transition-colors"
+               className="p-2.5 hover:bg-slate-50 text-slate-400 hover:text-slate-900 transition-colors flex-1 sm:flex-none"
              >
                <ChevronRight size={20} />
              </button>
           </div>
           <Button 
-            className="h-11 rounded-xl shadow-lg shadow-primary/20 font-bold px-6"
+            className="h-11 rounded-xl shadow-lg shadow-primary/20 font-bold px-6 w-full sm:w-auto"
             onClick={() => setShowEventForm(true)}
           >
             <Plus size={18} className="mr-2" />
             Add Event
           </Button>
+          <Button 
+            variant="outline"
+            className="lg:hidden h-11 w-11 p-0 rounded-xl"
+            onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+          >
+            {isSidebarOpen ? <X size={20} /> : <Menu size={20} />}
+          </Button>
         </div>
       </div>
 
-      <div className="flex flex-col xl:flex-row gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Calendar Sidebar */}
-        <div className="w-full xl:w-80 space-y-6 shrink-0">
+        <div className={cn("space-y-6 lg:block", isSidebarOpen ? "block" : "hidden")}>
            <Card className="border-none shadow-premium bg-white/60 backdrop-blur-xl">
               <CardContent className="p-6">
                  <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest italic mb-6">Upcoming Schedule</h3>
-                 <div className="space-y-6">
+                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
                     {upcomingEvents.map(event => (
                       <div key={event.id} className="flex gap-4 group cursor-pointer">
                          <div className={cn(
@@ -166,27 +193,31 @@ const CalendarPage = () => {
         </div>
 
         {/* Calendar Body */}
-        <Card className="flex-1 border-none shadow-premium overflow-hidden bg-white/40 backdrop-blur-xl">
-          <CardContent className="p-8">
-            <div className="calendar-container">
-              <FullCalendar
-                ref={calendarRef}
-                plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
-                initialView="dayGridMonth"
-                headerToolbar={false}
-                events={eventsData}
-                height="auto"
-                editable={true}
-                selectable={true}
-                selectMirror={true}
-                dayMaxEvents={true}
-                eventContent={renderEventContent}
-                eventClassNames="rounded-lg border-none shadow-sm cursor-pointer hover:opacity-80 transition-opacity overflow-hidden"
-              />
+        <Card className="border-none shadow-premium overflow-hidden bg-white/40 backdrop-blur-xl">
+          <CardContent className="p-4 md:p-8">
+            <div className="calendar-container overflow-x-auto">
+              <div className="min-w-[600px]">
+                <FullCalendar
+                  ref={calendarRef}
+                  plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
+                  initialView="dayGridMonth"
+                  headerToolbar={false}
+                  events={events}
+                  height="auto"
+                  editable={true}
+                  selectable={true}
+                  selectMirror={true}
+                  dayMaxEvents={true}
+                  eventContent={renderEventContent}
+                  eventClassNames="rounded-lg border-none shadow-sm cursor-pointer hover:opacity-80 transition-opacity overflow-hidden"
+                />
+              </div>
             </div>
           </CardContent>
         </Card>
       </div>
+
+
 
       <style>{`
         .fc {

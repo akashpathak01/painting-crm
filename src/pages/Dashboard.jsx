@@ -127,8 +127,9 @@ const Dashboard = () => {
       </div>
 
       {/* Charts Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <Card className="lg:col-span-2 shadow-sm border-none">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <Card className="md:col-span-2 shadow-sm border-none">
+
           <CardHeader className="flex flex-row items-center justify-between pb-8">
             <div>
               <CardTitle>Sales Pipeline Value</CardTitle>
@@ -209,10 +210,11 @@ const Dashboard = () => {
       </div>
 
       {/* Quick Actions & Recent Activity */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-        <div className="lg:col-span-1 space-y-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="md:col-span-2 lg:col-span-1 space-y-6">
           <h3 className="text-xl font-black text-slate-900 tracking-tight">Quick Actions</h3>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-4">
+
             <Button variant="secondary" className="flex-col h-28 gap-3 border-none shadow-sm hover:shadow-md transition-all">
               <div className="p-2.5 bg-blue-50 text-blue-600 rounded-xl">
                 <Plus size={22} />

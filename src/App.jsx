@@ -13,8 +13,12 @@ import Estimates from "./pages/Estimates";
 import Projects from "./pages/Projects";
 import Communication from "./pages/Communication";
 import Marketing from "./pages/Marketing";
+import CreateProject from "./pages/CreateProject";
+import ProjectDetail from "./pages/ProjectDetail";
 
 const ProtectedRoute = ({ children }) => {
+
+
   const { user } = useAuth();
   if (!user) return <Navigate to="/login" replace />;
   return children;
@@ -50,7 +54,12 @@ function App() {
                   <Route path="/pipeline" element={<Pipeline />} />
                   <Route path="/estimates" element={<Estimates />} />
                   <Route path="/projects" element={<Projects />} />
+                  <Route path="/projects/new" element={<CreateProject />} />
+                  <Route path="/projects/:id" element={<ProjectDetail />} />
+                  <Route path="/projects/edit/:id" element={<CreateProject />} />
                   <Route path="/communication" element={<Communication />} />
+
+
                   <Route path="/marketing" element={<Marketing />} />
                   <Route path="/calendar" element={<Calendar />} />
                   <Route path="/analytics" element={<Analytics />} />

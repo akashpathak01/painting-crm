@@ -17,7 +17,7 @@ import { Card, CardHeader, CardTitle, CardContent } from "../ui/Card";
 import { Badge } from "../ui/Badge";
 import { cn } from "../../utils/utils";
 
-const ProjectDetail = ({ project, onBack }) => {
+const ProjectDetail = ({ project, onBack, onEdit, onUpdateProgress }) => {
   if (!project) return null;
 
   return (
@@ -49,14 +49,22 @@ const ProjectDetail = ({ project, onBack }) => {
           </div>
         </div>
         <div className="flex items-center gap-3">
-          <Button variant="outline" className="rounded-xl font-bold border-slate-200">
+          <Button 
+            variant="outline" 
+            className="rounded-xl font-bold border-slate-200"
+            onClick={onEdit}
+          >
             Edit Project
           </Button>
-          <Button className="rounded-xl shadow-lg shadow-primary/20 font-black px-6">
+          <Button 
+            className="rounded-xl shadow-lg shadow-primary/20 font-black px-6"
+            onClick={onUpdateProgress}
+          >
             Update Progress
           </Button>
         </div>
       </div>
+
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Main Info */}
