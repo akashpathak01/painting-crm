@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #2563eb;
+  --color-secondary: #4f46e5;
+  --color-accent: #06b6d4;
+  --color-background: #f8fafc;
+  --color-card: rgba(255, 255, 255, 0.8);
+  --color-border: #e2e8f0;
+  
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-slate-900 font-sans antialiased;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-xl;
+  }
+  
+  .glass-dark {
+    @apply bg-slate-900/70 backdrop-blur-md border border-white/10 shadow-xl;
+  }
+  
+  .card-gradient-blue {
+    @apply bg-gradient-to-br from-blue-500 to-indigo-600 text-white;
+  }
+  
+  .card-gradient-purple {
+    @apply bg-gradient-to-br from-purple-500 to-indigo-600 text-white;
+  }
+  
+  .card-gradient-cyan {
+    @apply bg-gradient-to-br from-cyan-500 to-blue-600 text-white;
+  }
+  
+  .card-gradient-orange {
+    @apply bg-gradient-to-br from-orange-400 to-rose-500 text-white;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full hover:bg-slate-400 transition-colors;
+}
+
+/* Animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
